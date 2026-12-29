@@ -1,0 +1,57 @@
+#ifndef MENU
+#define MENU
+
+#include "Misc/ESP.h"
+#include "Unity/Screen.h"
+#include "Mods.h"
+
+namespace Menu {
+
+    ImVec4 color = ImVec4(1, 1, 1, 1);
+
+    void DrawMenu() {
+        Mods::Draw();
+    }
+
+    void DrawImGui() {
+        if (init && Unity::Screen::is_done) {
+
+            ImGuiIO &io = ImGui::GetIO();
+
+            static bool WantTextInputLast = false;
+//            if (io.WantTextInput && !WantTextInputLast)
+//                displayKeyboard(true);
+//            WantTextInputLast = io.WantTextInput;
+
+            ImGui_ImplOpenGL3_NewFrame();
+
+            ImGui_ImplAndroid_NewFrame(Unity::Screen::Width.get(), Unity::Screen::Height.get());
+
+            ImGui::NewFrame();
+            DrawMenu();
+            ImGui::Render();
+            ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+            /*
+             * Don't uncomment this after updating imgui this part crash xD
+             * I have to update imgui else InputTextWithHint bork on touch.
+             */
+//            io.KeysDown[io.KeyMap[ImGuiKey_UpArrow]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_DownArrow]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_LeftArrow]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_RightArrow]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_Tab]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_Enter]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_Backspace]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_PageUp]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_PageDown]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_Escape]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_Delete]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_Home]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_End]] = false;
+//            io.KeysDown[io.KeyMap[ImGuiKey_Insert]] = false;
+            ImGui::EndFrame();
+
+        }
+    }
+}
+#endif MENU
