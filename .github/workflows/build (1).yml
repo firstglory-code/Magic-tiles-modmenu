@@ -1,0 +1,21 @@
+name: build
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [unzip]
+    types: [completed]
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}'}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '11'}
+      - run: chmod +x gradlew && ./gradlew assembleRelease --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libs
+          path: app/build/**/arm64-v8a/*.so
+          if-no-files-found: error
